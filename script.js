@@ -36,7 +36,7 @@ function displaymovie(movies) {
     movies.forEach((movie)=> {
          const div = document.createElement("div")
 
-         div.dataset.id = movie.imdbID
+         div.dataset.imdbID = movie.imdbID
          div.setAttribute("class", "movie-card")
           div.innerHTML =`  
             <div>
@@ -50,3 +50,14 @@ function displaymovie(movies) {
          moviehub.append(div)
     })  
 }
+
+moviehub.addEventListener("click", (e)=>{
+    e.stopPropagation;
+    const moviecard = e.target.closest(".movie-card")
+
+    const imdbID = moviecard.dataset.imdbID
+
+    location.href = `moviesdetails.html?id=${imdbID}`
+
+    
+})
